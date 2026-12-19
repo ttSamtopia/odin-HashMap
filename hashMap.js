@@ -115,4 +115,52 @@ export class HashMap {
 			}
 		}
 	}
+
+	keys() {
+		const result = [];
+		for (const bucket of this.buckets) {
+			if (bucket === undefined) {
+				continue;
+			} else {
+				let currentNode = bucket;
+				while (currentNode !== null) {
+					result.push(currentNode.key);
+					currentNode = currentNode.nextNode;
+				}
+			}
+		}
+		return result;
+	}
+
+	values() {
+		const result = [];
+		for (const bucket of this.buckets) {
+			if (bucket === undefined) {
+				continue;
+			} else {
+				let currentNode = bucket;
+				while (currentNode !== null) {
+					result.push(currentNode.value);
+					currentNode = currentNode.nextNode;
+				}
+			}
+		}
+		return result;
+	}
+
+	entries() {
+		const result = [];
+		for (const bucket of this.buckets) {
+			if (bucket === undefined) {
+				continue;
+			} else {
+				let currentNode = bucket;
+				while (currentNode !== null) {
+					result.push([currentNode.key, currentNode.value]);
+					currentNode = currentNode.nextNode;
+				}
+			}
+		}
+		return result;
+	}
 }

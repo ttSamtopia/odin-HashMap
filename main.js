@@ -46,3 +46,24 @@ console.log(chain.remove("k38"), chain.length()); // false 0 (second remove)
 console.log(chain.remove("missing"), chain.length()); // false 0 (missing key)
 chain.set("k16", 5);
 console.log(chain.get("k16"), chain.length()); // 5 1 (bucket usable again)
+
+// keys, values, entries checks
+const empty = new HashMap();
+console.log(empty.keys(), empty.values(), empty.entries()); // [] [] []
+const small = new HashMap();
+small.set("apple", "red");
+small.set("banana", "yellow");
+small.set("carrot", "orange");
+console.log(small.keys().length, small.values().length, small.entries().length); // 3 3 3 (order may differ)
+console.log(JSON.stringify(small.entries())); // three [key, value] pairs, e.g. ["apple","red"]
+const crowd = new HashMap();
+crowd.set("k16", 1);
+crowd.set("k27", 2);
+crowd.set("k38", 3);
+crowd.set("k49", 4);
+console.log(crowd.keys(), crowd.values()); // [ 'k16', 'k27', 'k38', 'k49' ] [ 1, 2, 3, 4 ] (one bucket, chain order)
+console.log(JSON.stringify(crowd.entries())); // [["k16",1],["k27",2],["k38",3],["k49",4]]
+crowd.remove("k27");
+crowd.set("k49", 40);
+console.log(crowd.keys(), crowd.values()); // [ 'k16', 'k38', 'k49' ] [ 1, 3, 40 ] (removed gone, overwrite shown)
+console.log(crowd.keys().length === crowd.length()); // true
