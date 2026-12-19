@@ -67,3 +67,39 @@ crowd.remove("k27");
 crowd.set("k49", 40);
 console.log(crowd.keys(), crowd.values()); // [ 'k16', 'k38', 'k49' ] [ 1, 3, 40 ] (removed gone, overwrite shown)
 console.log(crowd.keys().length === crowd.length()); // true
+
+// full test: fill to the load factor, overwrite, grow, overwrite, then every method
+const test = new HashMap();
+test.set("apple", "red");
+test.set("banana", "yellow");
+test.set("carrot", "orange");
+test.set("dog", "brown");
+test.set("elephant", "gray");
+test.set("frog", "green");
+test.set("grape", "purple");
+test.set("hat", "black");
+test.set("ice cream", "white");
+test.set("jacket", "blue");
+test.set("kite", "pink");
+test.set("lion", "golden");
+console.log(test.length(), test.capacity, test.length() / test.capacity); // 12 16 0.75
+test.set("apple", "pink");
+test.set("dog", "white");
+test.set("lion", "silver");
+console.log(test.length(), test.capacity); // 12 16 (overwrites only)
+console.log(test.get("apple"), test.get("dog"), test.get("lion")); // pink white silver
+test.set("moon", "silver");
+console.log(test.length(), test.capacity, test.length() / test.capacity); // 13 32 0.40625
+test.set("banana", "green");
+test.set("frog", "red");
+test.set("moon", "gold");
+console.log(test.length(), test.capacity); // 13 32 (overwrites only)
+console.log(test.get("banana"), test.get("frog"), test.get("moon")); // green red gold
+console.log(test.get("apple"), test.get("ice cream"), test.get("missing")); // pink white undefined
+console.log(test.has("kite"), test.has("missing")); // true false
+console.log(test.remove("kite"), test.has("kite"), test.length()); // true false 12
+console.log(test.remove("kite"), test.length()); // false 12
+console.log(test.keys().length, test.values().length, test.entries().length); // 12 12 12
+console.log(JSON.stringify(test.entries())); // 12 [key, value] pairs
+test.clear();
+console.log(test.length(), test.keys(), test.get("apple")); // 0 [] undefined
