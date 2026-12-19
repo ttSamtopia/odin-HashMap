@@ -103,11 +103,7 @@ export class HashMap {
 			while (currentNode.nextNode !== null && currentNode.key !== key) {
 				currentNode = currentNode.nextNode;
 			}
-			if (currentNode.key === key) {
-				return true;
-			} else {
-				return false;
-			}
+			return currentNode.key === key;
 		}
 	}
 
