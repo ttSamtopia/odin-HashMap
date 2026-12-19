@@ -40,6 +40,28 @@ export class HashMap {
 				this.size++;
 			}
 		}
+
+		if (this.size > this.capacity * this.loadFactor) {
+			this.grow();
+		}
+	}
+
+	grow() {
+		this.capacity = this.capacity * 2;
+		const oldBuckets = this.buckets;
+		this.clear();
+
+		for (const bucket of oldBuckets) {
+			if (bucket === undefined) {
+				continue;
+			} else {
+				let currentNode = bucket;
+				while (currentNode !== null) {
+					this.set(currentNode.key, currentNode.value);
+					currentNode = currentNode.nextNode;
+				}
+			}
+		}
 	}
 
 	length() {
