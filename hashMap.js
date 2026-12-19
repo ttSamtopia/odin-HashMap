@@ -18,4 +18,62 @@ export class HashMap {
 			throw new Error("Trying to access index out of bounds");
 		}
 	}
+
+	set(key, value) {
+		const index = this.hash(key);
+		this.checkIndex(index);
+		const newNode = { key, value, nextNode: null };
+
+		if (this.buckets[index] === undefined) {
+			this.buckets[index] = newNode;
+		} else {
+			let currentNode = this.buckets[index];
+			while (currentNode.nextNode !== null && currentNode.key !== key) {
+				currentNode = currentNode.nextNode;
+			}
+			if (currentNode.key === key) {
+				currentNode.value = newNode.value;
+			} else {
+				currentNode.nextNode = newNode;
+			}
+		}
+	}
+
+	get(key) {
+		const index = this.hash(key);
+		this.checkIndex(index);
+
+		if (this.buckets[index] === undefined) {
+			return undefined;
+		} else {
+			let currentNode = this.buckets[index];
+			while (currentNode.nextNode !== null && currentNode.key !== key) {
+				currentNode = currentNode.nextNode;
+			}
+			if (currentNode.key === key) {
+				return currentNode.value;
+			} else {
+				return undefined;
+			}
+		}
+	}
+
+	has(key) {
+		const index = this.hash(key);
+		this.checkIndex(index);
+
+		if (this.buckets[index] === undefined) {
+			return false;
+		} else {
+			let currentNode = this.buckets[index];
+			while (currentNode.nextNode !== null && currentNode.key !== key) {
+				currentNode = currentNode.nextNode;
+			}
+			if (currentNode.key === key) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+	}
 }
