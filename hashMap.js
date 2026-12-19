@@ -3,6 +3,7 @@ export class HashMap {
 		this.loadFactor = 0.75;
 		this.capacity = 16;
 		this.buckets = new Array(this.capacity);
+		this.size = 0;
 	}
 
 	hash(key) {
@@ -26,6 +27,7 @@ export class HashMap {
 
 		if (this.buckets[index] === undefined) {
 			this.buckets[index] = newNode;
+			this.size++;
 		} else {
 			let currentNode = this.buckets[index];
 			while (currentNode.nextNode !== null && currentNode.key !== key) {
@@ -35,6 +37,7 @@ export class HashMap {
 				currentNode.value = newNode.value;
 			} else {
 				currentNode.nextNode = newNode;
+				this.size++;
 			}
 		}
 	}
