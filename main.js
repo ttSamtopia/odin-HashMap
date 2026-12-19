@@ -1,4 +1,5 @@
 import { HashMap } from "./hashMap.js";
+import { HashSet } from "./hashSet.js";
 
 const map = new HashMap();
 console.log(map);
@@ -103,3 +104,22 @@ console.log(test.keys().length, test.values().length, test.entries().length); //
 console.log(JSON.stringify(test.entries())); // 12 [key, value] pairs
 test.clear();
 console.log(test.length(), test.keys(), test.get("apple")); // 0 [] undefined
+
+// HashSet: same key twice keeps one, missing remove is harmless, growth keeps every key
+const set = new HashSet();
+set.set("apple");
+set.set("apple");
+console.log(set.length(), set.has("apple"), set.has("pear")); // 1 true false
+console.log(set.remove("pear"), set.length()); // false 1
+set.set("k16");
+set.set("k27");
+set.set("k38");
+set.set("k49");
+console.log(set.length(), set.remove("k27"), set.has("k27"), set.has("k38")); // 5 true false true
+for (let i = 0; i < 12; i++) {
+	set.set("key" + i);
+}
+console.log(set.length(), set.capacity, set.keys().length); // 16 32 16
+console.log(set.has("apple"), set.has("k49"), set.has("key11")); // true true true
+set.clear();
+console.log(set.length(), set.keys(), set.has("apple")); // 0 [] false
