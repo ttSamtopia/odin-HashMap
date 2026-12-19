@@ -42,6 +42,15 @@ export class HashMap {
 		}
 	}
 
+	length() {
+		return this.size;
+	}
+
+	clear() {
+		this.buckets = new Array(this.capacity);
+		this.size = 0;
+	}
+
 	get(key) {
 		const index = this.hash(key);
 		this.checkIndex(index);
@@ -73,6 +82,33 @@ export class HashMap {
 				currentNode = currentNode.nextNode;
 			}
 			if (currentNode.key === key) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+	}
+
+	remove(key) {
+		const index = this.hash(key);
+		this.checkIndex(index);
+
+		if (this.buckets[index] === undefined) {
+			return false;
+		} else {
+			let currentNode = this.buckets[index];
+			let previousNode = null;
+			while (currentNode.nextNode !== null && currentNode.key !== key) {
+				previousNode = currentNode;
+				currentNode = currentNode.nextNode;
+			}
+			if (currentNode.key === key) {
+				if (previousNode === null) {
+					this.buckets[index] = currentNode.nextNode === null ? undefined : currentNode.nextNode;
+				} else {
+					previousNode.nextNode = currentNode.nextNode;
+				}
+				this.size--;
 				return true;
 			} else {
 				return false;

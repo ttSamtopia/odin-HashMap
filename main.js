@@ -25,3 +25,24 @@ store.set("k27", 20);
 console.log(store.get("k16"), store.get("k27"), store.get("k38")); // 1 20 3
 console.log(store.get("missing"), store.has("missing")); // undefined false
 console.log(store.get("k49"), store.has("k49")); // undefined false (same bucket, absent)
+
+// length and clear checks
+console.log(store.length()); // 4 (apple, k16, k27, k38; overwrites did not count)
+store.clear();
+console.log(store.length(), store.get("apple"), store.has("k16")); // 0 undefined false
+console.log(new HashMap().length()); // 0 (empty map)
+
+// remove checks on one chain (k16, k27, k38, k49 share a bucket)
+const chain = new HashMap();
+chain.set("k16", 1);
+chain.set("k27", 2);
+chain.set("k38", 3);
+chain.set("k49", 4);
+console.log(chain.remove("k49"), chain.length(), chain.has("k49")); // true 3 false (tail)
+console.log(chain.remove("k27"), chain.length(), chain.get("k38")); // true 2 3 (middle)
+console.log(chain.remove("k16"), chain.length(), chain.get("k38")); // true 1 3 (head, one left)
+console.log(chain.remove("k38"), chain.length(), chain.has("k38")); // true 0 false (only entry)
+console.log(chain.remove("k38"), chain.length()); // false 0 (second remove)
+console.log(chain.remove("missing"), chain.length()); // false 0 (missing key)
+chain.set("k16", 5);
+console.log(chain.get("k16"), chain.length()); // 5 1 (bucket usable again)
